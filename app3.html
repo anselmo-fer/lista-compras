@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Lista de Compras</title>
+
+<link rel="manifest" href="manifest.json">
+
+<meta name="theme-color" content="#0f1216">
+
+
+<link rel="apple-touch-icon" href="icon-192.png">
+
+<style>
+body{
+  font-family: Arial;
+  background:#f3f3f3;
+  margin:0;
+  padding:0;
+  transition:.3s;
+
+  /* espaço extra só para navbar fixa */
+  padding-bottom:100px;
+}
+
+body.dark{
+  background:#0f1216;
+  color:white;
+}
+
+.container{
+  max-width:750px;
+  margin:20px auto;
+  padding:10px;
+}
+
+.card{
+  background:white;
+  padding:15px;
+  border-radius:10px;
+  margin-bottom:15px;
+  border:1px solid #ddd;
+  transition:.3s;
+}
+
+body.dark .card{
+  background:#1c2126;
+  border-color:#333;
+}
+
+.item{
+  display:flex;
+  gap:8px;
+  align-items:center;
+  padding:3px 0;
+}
+
+.item.checked span{
+  text-decoration:line-through;
+  opacity:.6;
+}
+
+button{
+  border:none;
+  padding:10px 15px;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+.clear{
+  background:#d9534f;
+  color:white;
+  width:100%;
+}
+
+.toggle{
+  background:#36383a;
+  color:white;
+  margin-bottom:10px;
+}
+
+.install{
+  background:#25a244;
+  color:white;
+  width:100%;
+  margin-top:10px;
+}
+
+/* ===================== */
+/* NAVBAR FIXA 750PX */
+/* ===================== */
+
+.navbar{
+  position:fixed;
+  bottom:55px;
+  left:50%;
+  transform:translateX(-50%);
+
+  width:750px;
+  max-width:100%;
+
+  background:#ffffff;
+  border-top:1px solid #ccc;
+  display:flex;
+  justify-content:space-around;
+  padding:8px 0;
+  box-shadow:0 -2px 8px rgba(0,0,0,.08);
+}
+
+body.dark .navbar{
+  background:#1b2026;
+  border-color:#111;
+}
+
+.navbar button{
+  background:none;
+  color:#333;
+  font-size:14px;
+}
+
+body.dark .navbar button{
+  color:white;
+}
+
+.navbar span{
+  display:block;
+  font-size:18px;
+}
+
+/* ===================== */
+/* RODAPÉ STICKY 750PX */
+/* ===================== */
+
+.footer{
+  position:sticky;
+  bottom:0;
+
+  width:750px;
+  max-width:100%;
+  margin:0 auto;
+
+  text-align:center;
+  padding:12px 6px;
+  font-size:13px;
+  color:#444;
+
+  background:#e9e9e9;
+  border-top:1px solid #ccc;
+  box-shadow:0 -2px 8px rgba(0,0,0,.1);
+}
+
+body.dark .footer{
+  background:#0c0f13;
+  color:#ddd;
+  border-color:#111;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="home">
+
+<button class="toggle" onclick="toggleTheme()">🌗 claro/escuro</button>
+
+<h1>🛒 Lista de Compras</h1>
+
+<div class="card" id="lista">
+<h2>🥖 Padaria & Básicos</h2>
+<label class="item"><input type="checkbox"> <span>Pão de forma</span></label>
+<label class="item"><input type="checkbox"> <span>Biscoito</span></label>
+<label class="item"><input type="checkbox"> <span>Rapadura</span></label>
+<label class="item"><input type="checkbox"> <span>Café</span></label>
+</div>
+
+<div class="card">
+<h2>🥬 Hortifruti</h2>
+<label class="item"><input type="checkbox"> <span>Batata doce</span></label>
+<label class="item"><input type="checkbox"> <span>Abóbora pequena</span></label>
+<label class="item"><input type="checkbox"> <span>Cabeça de alho</span></label>
+</div>
+
+<div class="card">
+<h2>🥩 Carnes & Frios</h2>
+<label class="item"><input type="checkbox"> <span>Frango a passarinho</span></label>
+<label class="item"><input type="checkbox"> <span>Linguiça toscana</span></label>
+<label class="item"><input type="checkbox"> <span>Salsicha</span></label>
+</div>
+
+<div class="card">
+<h2>🥫 Enlatados & Molhos</h2>
+<label class="item"><input type="checkbox"> <span>Flocão</span></label>
+<label class="item"><input type="checkbox"> <span>Milho em conserva</span></label>
+<label class="item"><input type="checkbox"> <span>Ervilha em conserva</span></label>
+<label class="item"><input type="checkbox"> <span>Molho de tomate</span></label>
+</div>
+
+<div class="card">
+<h2>🥛 Bebidas & Laticínios</h2>
+<label class="item"><input type="checkbox"> <span>Suco de caixinha</span></label>
+<label class="item"><input type="checkbox"> <span>Caixa de leite</span></label>
+</div>
+
+<div class="card">
+<h2>🧽 Limpeza</h2>
+<label class="item"><input type="checkbox"> <span>Água sanitária 2L</span></label>
+<label class="item"><input type="checkbox"> <span>Veja multiuso</span></label>
+<label class="item"><input type="checkbox"> <span>Detergente</span></label>
+</div>
+
+<button class="clear" onclick="limpar()">🗑️ Limpar marcações</button>
+
+<button id="installBtn" class="install" style="display:none;">📲 Instalar aplicativo</button>
+
+</div>
+
+<!-- PERFIL -->
+<div class="container" id="perfil" style="display:none;">
+<h2>👤 Meu Perfil</h2>
+<p>Nome: <strong>Seu Nome</strong></p>
+<p>E-mail: <strong>email@gmail.com</strong></p>
+<p>Obrigado por usar o app! 😊</p>
+</div>
+
+<!-- NAVBAR -->
+
+<!--
+<div class="navbar">
+  <button onclick="abrir('home')" id="btnHome">
+    <span>🏠</span> Home
+  </button>
+
+  <button onclick="abrir('lista')" id="btnLista">
+    <span>🛒</span> Lista
+  </button>
+
+  <button onclick="abrir('perfil')" id="btnPerfil">
+    <span>👤</span> Perfil
+  </button>
+</div>-->
+
+<!-- FOOTER -->
+<footer class="footer">
+  © <span id="year"></span> — Desenvolvido por <strong>Seu Nome</strong>
+</footer>
+
+<script>
+// ano automático
+document.getElementById("year").innerText = new Date().getFullYear();
+
+// checklist + salvar
+document.querySelectorAll("input[type='checkbox']").forEach((chk, i)=>{
+  chk.checked = localStorage.getItem("item"+i) === "true";
+  marcarVisual(chk);
+  chk.addEventListener("change",()=>{
+    localStorage.setItem("item"+i, chk.checked);
+    marcarVisual(chk);
+  });
+});
+
+function marcarVisual(chk){
+  if(chk.checked) chk.parentElement.classList.add("checked");
+  else chk.parentElement.classList.remove("checked");
+}
+
+// dark mode
+if(localStorage.getItem("dark") === "true"){
+  document.body.classList.add("dark");
+}
+function toggleTheme(){
+  document.body.classList.toggle("dark");
+  localStorage.setItem("dark", document.body.classList.contains("dark"));
+}
+
+// limpar
+function limpar(){
+  document.querySelectorAll("input[type='checkbox']").forEach((c,i)=>{
+    c.checked=false;
+    localStorage.removeItem("item"+i);
+    marcarVisual(c);
+  });
+}
+
+// trocar telas
+function abrir(secao){
+  document.getElementById("home").style.display="none";
+  document.getElementById("perfil").style.display="none";
+
+  if(secao === "home" || secao === "lista"){
+    document.getElementById("home").style.display="block";
+  }
+  if(secao === "perfil"){
+    document.getElementById("perfil").style.display="block";
+  }
+  window.scrollTo(0,0);
+}
+
+// service worker
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('service-worker.js');
+}
+
+// instalar PWA
+let deferredPrompt;
+const installBtn = document.getElementById("installBtn");
+
+window.addEventListener('beforeinstallprompt', e=>{
+  e.preventDefault();
+  deferredPrompt = e;
+  installBtn.style.display="block";
+});
+
+installBtn.addEventListener("click", async ()=>{
+  installBtn.style.display="none";
+  deferredPrompt.prompt();
+  await deferredPrompt.userChoice;
+  deferredPrompt = null;
+});
+</script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('service-worker.js')
+  .then(() => console.log("Service Worker registrado"))
+  .catch(err => console.log("Erro no Service Worker", err));
+}
+</script>
+
+
+</body>
+</html>
